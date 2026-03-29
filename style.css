@@ -1,0 +1,404 @@
+/* ===== VARIABEL WARNA & TEMA ===== */
+:root { 
+    --bg: #fffafa;
+    --text: #333;
+    --card: #ffffff;
+    --accent: #79d1cc;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --text: #f1f1f1;
+    --card: #1e1e1e;
+    --accent: #5ab1ab;
+    --nav-bg: rgba(18, 18, 18, 0.9);
+}
+
+/* ===== RESET & BASE STYLE ===== */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Quicksand', sans-serif; 
+    scroll-behavior: smooth; 
+}
+
+body { 
+    background-color: var(--bg); 
+    color: var(--text); 
+    transition: 0.3s; 
+    background: linear-gradient(135deg, #fdfdfd, #fceff9, #e6f7ff);
+}
+
+[data-theme="dark"] body {
+    background: linear-gradient(135deg, #121212, #1e1e2f, #16213e);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.navbar, .nav-links { 
+    display: flex; 
+    list-style: none; 
+    gap: 20px; 
+}
+
+.navbar a, .nav-link, .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover { color: var(--accent); }
+
+/* Link Aktif */
+.nav-link.active {
+    color: #5ab1ab;
+    border-bottom: 2px solid #5ab1ab;
+    padding-bottom: 3px;
+}
+
+/* Logo Berwarna & Animasi Huruf */
+.logo-colorful {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    display: flex;
+    gap: 2px;
+}
+
+.letter {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.letter:nth-child(even) { transform: translateY(4px) rotate(-5deg); }
+.letter:nth-child(odd) { transform: translateY(-2px) rotate(5deg); }
+
+.letter:hover {
+    transform: scale(1.2) translateY(-10px) !important;
+    cursor: pointer;
+}
+
+/* Variasi Warna Logo */
+.orange { color: #ff9f43; } 
+.blue { color: #54a0ff; } 
+.pink { color: #ff9ff3; } 
+.green { color: #1dd1a1; } 
+.red { color: #ee5253; }
+
+.mode-toggle { 
+    background: none; 
+    border: 2px solid var(--accent); 
+    border-radius: 50%; 
+    width: 35px; 
+    height: 35px; 
+    cursor: pointer; 
+}
+
+/* ===== LAYOUT UMUM ===== */
+.section { padding: 100px 10%; min-height: 80vh; }
+.section-title { 
+    font-family: 'Fredoka One'; 
+    font-size: 2.5rem; 
+    margin-bottom: 40px; 
+    color: var(--accent); 
+    text-align: center; 
+}
+.alternate { background-color: rgba(0,0,0,0.02); }
+.center { max-width: 600px; margin: auto; }
+img { max-width: 100%; display: block; }
+
+/* ===== HERO SECTION ===== */
+.hero-section { display: flex; align-items: center; padding: 150px 10% 100px; gap: 50px; }
+.hero-content { flex: 1; }
+.hero-content h1 { font-family: 'Fredoka One'; font-size: 3.5rem; margin: 15px 0; }
+.btn-main { 
+    display: inline-block; 
+    padding: 12px 25px; 
+    background: #ee5253; 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 30px; 
+    margin-top: 20px; 
+}
+
+/* ID Card Visual */
+.hero-visual { 
+    flex: 1; 
+    position: relative; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.pattern-bg, .card-bg { 
+    position: absolute; 
+    width: 95%; 
+    height: 100%; 
+    background: var(--accent); 
+    top: 25px; 
+    right: -20px; 
+    z-index: 1; 
+    border-radius: 20px; 
+    opacity: 0.3; 
+}
+
+.id-card-img { 
+    position: relative; 
+    z-index: 2; 
+    width: 100%; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    transition: 0.5s; 
+}
+
+/* ===== BIODATA SECTION ===== */
+.container-flex { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+.profile-main { width: 250px; border-radius: 50%; border: 5px solid var(--accent); }
+
+.bio-text { max-width: 700px; margin: auto; }
+.bio-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.bio-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 6px; height: 100%;
+    background: var(--accent);
+}
+
+.bio-list { display: grid; gap: 12px; margin-bottom: 20px; }
+.bio-item { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 10px 15px; 
+    background: rgba(0,0,0,0.03); 
+    border-radius: 10px; 
+}
+.bio-label { font-weight: 600; color: var(--accent); }
+.bio-value { font-weight: 500; }
+.bio-desc { margin-top: 15px; line-height: 1.8; text-align: center; font-size: 1.05rem; }
+
+/* ===== ACHIEVEMENT SECTION ===== */
+.achievement-desc { text-align: center; max-width: 700px; margin: 0 auto 40px; line-height: 1.7; font-size: 1.05rem; }
+.achievement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 25px; }
+
+.achievement-card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.achievement-card:hover { transform: translateY(-8px); }
+.achievement-card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+.achievement-card h3 { font-size: 1rem; font-weight: 600; }
+
+.achieve-item { 
+    background: var(--card); 
+    padding: 10px; margin: 5px 0; 
+    border-radius: 8px; 
+    border-left: 5px solid var(--accent); 
+}
+
+/* ===== DAILY TABLE ===== */
+.daily-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+.daily-table th, .daily-table td { padding: 15px; border-bottom: 1px solid #eee; text-align: left; }
+.daily-table th { background: var(--accent); color: white; }
+
+/* ===== GALLERY & HOBBY ===== */
+.gallery-desc { text-align: center; max-width: 700px; margin: 0 auto 50px; line-height: 1.7; font-size: 1.05rem; }
+.gallery-category { margin-bottom: 60px; }
+.gallery-category h3 { font-family: 'Fredoka One'; color: var(--accent); margin-bottom: 20px; text-align: center; }
+
+.hobi-grid, .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+}
+
+.hobi-card, .gal-item { 
+    background: var(--card); 
+    padding: 20px; 
+    border-radius: 18px; 
+    text-align: center; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+    transition: 0.35s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease forwards;
+}
+
+.gal-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 25px rgba(0,0,0,0.12); }
+.gal-item img { width: 100%; border-radius: 12px; margin-bottom: 12px; transition: 0.4s; }
+.gal-item p { font-size: 0.95rem; line-height: 1.6; }
+
+/* ===== MUSIC PLAYER ===== */
+audio { width: 100%; margin-top: 10px; border-radius: 10px; }
+.gal-item audio + p { margin-top: 10px; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MOVIE & WEBTOON STYLE ===== */
+.movie-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    margin-bottom: 40px;
+}
+
+.movie-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.movie-images img { width: 100%; border-radius: 10px; aspect-ratio: 2/3; object-fit: cover; }
+.movie-card h4 { font-family: 'Fredoka One'; color: var(--accent); margin-bottom: 10px; }
+
+.webtoon-card {
+    display: flex;
+    gap: 20px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 18px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.webtoon-card img { width: 120px; border-radius: 12px; flex-shrink: 0; }
+.webtoon-card p { line-height: 1.6; }
+
+@media(max-width:700px) {
+    .webtoon-card { flex-direction: column; text-align: center; }
+    .webtoon-card img { width: 70%; }
+}
+
+/* ===== FAMILY SECTION ===== */
+.family-box { max-width: 800px; margin: auto; text-align: center; }
+.family-img {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 25px;
+    border-radius: 20px;
+    padding: 10px;
+    background: linear-gradient(135deg, #ff9ff3, #79d1cc, #54a0ff);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.family-img:hover { transform: scale(1.03) rotate(1deg); }
+.family-box p { 
+    line-height: 1.8; 
+    max-width: 650px; 
+    margin: auto; 
+    background: var(--card); 
+    padding: 18px; 
+    border-radius: 15px; 
+}
+
+/* ===== FOOTER & CONTACT ===== */
+.footer {
+    background: var(--card);
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 60px;
+}
+
+.footer h3 { font-family: 'Fredoka One'; color: var(--accent); margin-bottom: 20px; }
+.contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.contact-links a {
+    text-decoration: none;
+    padding: 12px 20px;
+    background: var(--bg);
+    border-radius: 30px;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.contact-links a:hover { transform: translateY(-5px); background: var(--accent); color: white; }
+.footer-copy { font-size: 0.9rem; opacity: 0.7; }
+
+/* Dekorasi Wave */
+.wave-top svg, .wave-bottom svg { display: block; width: 100%; }
+.wave-top { margin-bottom: -5px; }
+.wave-bottom { margin-top: -5px; }
+.wave-top path, .wave-bottom path { fill: var(--accent); opacity: 0.3; }
+
+/* ===== ANIMASI BACKGROUND (FLOATING BUBBLES) ===== */
+.floating-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.floating-bg span {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(121, 209, 204, 0.45);
+    opacity: 0.1;
+    box-shadow: 0 0 10px rgba(121, 209, 204, 0.3);
+    animation: float 12s linear infinite;
+    left: calc(100% * var(--i));
+}
+
+/* Konfigurasi Gelembung */
+.floating-bg span:nth-child(1){ left:10%; animation-duration:18s; animation-delay:0s; width:20px; height:20px;}
+.floating-bg span:nth-child(2){ left:20%; animation-duration:25s; animation-delay:2s;}
+.floating-bg span:nth-child(3){ left:35%; animation-duration:15s; animation-delay:4s; width:15px; height:15px;}
+.floating-bg span:nth-child(4){ left:50%; animation-duration:22s; animation-delay:1s;}
+.floating-bg span:nth-child(5){ left:65%; animation-duration:17s; animation-delay:3s;}
+.floating-bg span:nth-child(6){ left:75%; animation-duration:20s; animation-delay:5s; width:18px; height:18px;}
+.floating-bg span:nth-child(7){ left:85%; animation-duration:26s; animation-delay:2s;}
+.floating-bg span:nth-child(8){ left:95%; animation-duration:19s; animation-delay:4s;}
+.floating-bg span:nth-child(9){ left:90%; animation-delay:1s;}
+
+@keyframes float {
+    0% { top: 100%; transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 0.4; }
+    100% { top: -10%; transform: translateY(-1000px) scale(1.2); opacity: 0; }
+}
+
+/* ===== GLOBAL HOVER EFFECTS ===== */
+.bio-card, .hobi-card, .achievement-card, .movie-card, .webtoon-card {
+    transition: 0.3s;
+}
+
+.bio-card:hover, .hobi-card:hover, .achievement-card:hover, .movie-card:hover, .webtoon-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
